@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caja Nacional de Salud · Portal Institucional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0B3D62;
+    --azul-claro:#1C6FA6;
+    --rojo:#C8262C;
+    --hueso:#F4F6F8;
+    --gris:#5A6772;
+    --linea:#DCE3E8;
+    --blanco:#FFFFFF;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    color:#1B2630;
+    background:var(--hueso);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* BARRA SUPERIOR */
+  .barra-top{
+    background:var(--azul);
+    color:#CFE3F2;
+    font-size:0.8rem;
+    padding:8px 0;
+  }
+  .barra-top .contenedor{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  /* CABECERA */
+  header.principal{
+    background:var(--blanco);
+    border-bottom:4px solid var(--rojo);
+  }
+  .nav-contenedor{
+    max-width:1180px;
+    margin:0 auto;
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+
+  .marca{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .escudo{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:var(--azul);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--blanco);
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:1.3rem;
+    flex-shrink:0;
+  }
+  .marca .texto h1{
+    font-family:'Source Serif 4', serif;
+    font-size:1.25rem;
+    color:var(--azul);
+    line-height:1.2;
+  }
+  .marca .texto span{
+    font-size:0.78rem;
+    color:var(--gris);
+  }
+
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  nav a{
+    font-size:0.92rem;
+    font-weight:600;
+    color:var(--azul);
+    padding-bottom:4px;
+    border-bottom:2px solid transparent;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  nav a:hover, nav a:focus-visible{
+    border-color:var(--rojo);
+    color:var(--rojo);
+  }
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);
+    color:var(--blanco);
+    padding:70px 24px 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-contenedor{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:0.78rem;
+    color:#A9D2EF;
+    font-weight:600;
+  }
+  .hero h2{
+    font-family:'Source Serif 4', serif;
+    font-size:clamp(1.9rem, 4vw, 2.8rem);
+    margin:14px 0 18px;
+    line-height:1.2;
+  }
+  .hero p{
+    color:#D7E7F3;
+    font-size:1.02rem;
+    line-height:1.6;
+    max-width:520px;
+  }
+  .acciones{
+    margin-top:30px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    padding:13px 26px;
+    border-radius:4px;
+    font-weight:600;
+    font-size:0.92rem;
+    transition:transform .2s ease, box-shadow .2s ease;
+    display:inline-block;
+  }
+  .btn-primario{
+    background:var(--rojo);
+    color:var(--blanco);
+  }
+  .btn-secundario{
+    background:transparent;
+    color:var(--blanco);
+    border:1.5px solid rgba(255,255,255,0.6);
+  }
+  .btn:hover, .btn:focus-visible{
+    transform:translateY(-2px);
+    box-shadow:0 8px 16px rgba(0,0,0,0.25);
+  }
+
+  .panel-tramites{
+    background:var(--blanco);
+    color:#1B2630;
+    border-radius:8px;
+    padding:28px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  }
+  .panel-tramites h3{
+    font-family:'Source Serif 4', serif;
+    color:var(--azul);
+    font-size:1.15rem;
+    margin-bottom:16px;
+  }
+  .panel-tramites ul{
+    list-style:none;
+  }
+  .panel-tramites li{
+    border-bottom:1px solid var(--linea);
+  }
+  .panel-tramites li:last-child{ border-bottom:none; }
+  .panel-tramites a{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:13px 4px;
+    font-size:0.92rem;
+    font-weight:600;
+    color:#1B2630;
+  }
+  .panel-tramites a:hover{ color:var(--rojo); }
+  .flecha{ color:var(--azul-claro); font-weight:700; }
+
+  /* SECCION SERVICIOS */
+  .servicios{
+    max-width:1180px;
+    margin:0 auto;
+    padding:80px 24px;
+  }
+  .titulo-seccion{
+    text-align:center;
+    max-width:620px;
+    margin:0 auto 50px;
+  }
+  .titulo-seccion span{
+    color:var(--rojo);
+    font-weight:700;
+    font-size:0.8rem;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+  }
+  .titulo-seccion h2{
+    font-family:'Source Serif 4', serif;
+    color:var(--azul);
+    font-size:1.9rem;
+    margin-top:10px;
+  }
+
+  .grid-servicios{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:26px;
+  }
+  .tarjeta-servicio{
+    background:var(--blanco);
+    border:1px solid var(--linea);
+    border-radius:8px;
+    padding:30px 24px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .tarjeta-servicio:hover{
+    transform:translateY(-5px);
+    box-shadow:0 16px 28px rgba(11,61,98,0.12);
+    border-color:var(--azul-claro);
+  }
+  .icono-servicio{
+    width:46px;
+    height:46px;
+    border-radius:8px;
+    background:var(--hueso);
+    color:var(--azul);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.3rem;
+    margin-bottom:18px;
+  }
+  .tarjeta-servicio h3{
+    font-size:1.05rem;
+    color:var(--azul);
+    margin-bottom:10px;
+  }
+  .tarjeta-servicio p{
+    font-size:0.9rem;
+    color:var(--gris);
+    line-height:1.55;
+  }
+
+  /* AVISO */
+  .aviso{
+    background:#FCEDEC;
+    border-left:4px solid var(--rojo);
+    max-width:1180px;
+    margin:0 auto 80px;
+    padding:20px 26px;
+    border-radius:4px;
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .aviso .marca-aviso{
+    background:var(--rojo);
+    color:var(--blanco);
+    border-radius:50%;
+    width:28px;
+    height:28px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:0.85rem;
+  }
+  .aviso p{
+    font-size:0.92rem;
+    color:#5B2422;
+    line-height:1.55;
+  }
+  .aviso strong{ color:var(--rojo); }
+
+  /* NOTICIAS */
+  .noticias{
+    background:var(--blanco);
+    border-top:1px solid var(--linea);
+    border-bottom:1px solid var(--linea);
+    padding:80px 24px;
+  }
+  .grid-noticias{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:30px;
+  }
+  .noticia{
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid var(--linea);
+  }
+  .noticia .imagen{
+    height:150px;
+    background:linear-gradient(135deg, var(--azul-claro), var(--azul));
+  }
+  .noticia .cuerpo{ padding:20px; }
+  .noticia .fecha{
+    font-size:0.75rem;
+    color:var(--rojo);
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  .noticia h3{
+    font-size:1.02rem;
+    margin:10px 0 8px;
+    color:#1B2630;
+  }
+  .noticia p{
+    font-size:0.88rem;
+    color:var(--gris);
+    line-height:1.5;
+  }
+
+  /* FOOTER */
+  footer{
+    background:var(--azul);
+    color:#CFE3F2;
+    padding:60px 24px 30px;
+  }
+  .footer-grid{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr 1fr;
+    gap:34px;
+    padding-bottom:36px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  .footer-grid h4{
+    font-size:0.92rem;
+    color:var(--blanco);
+    margin-bottom:16px;
+  }
+  .footer-grid p, .footer-grid a{
+    font-size:0.85rem;
+    line-height:2;
+    color:#AFCBE2;
+  }
+  .footer-grid a:hover{ color:var(--blanco); }
+  .footer-bottom{
+    max-width:1180px;
+    margin:0 auto;
+    padding-top:22px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:0.78rem;
+    color:#8FB2D0;
+  }
+
+  @media (max-width:860px){
+    .hero-contenedor{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:560px){
+    .footer-grid{ grid-template-columns:1fr; }
+    nav ul{ gap:16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="barra-top">
+  <div class="contenedor">
+    <span>Línea gratuita: 800-10-0000 · Lunes a viernes 8:00–16:30</span>
+    <span>Trámites en línea · Asegurados · Empleadores</span>
+  </div>
+</div>
+
+<header class="principal">
+  <div class="nav-contenedor">
+    <div class="marca">
+      <div class="escudo">CNS</div>
+      <div class="texto">
+        <h1>Caja Nacional de Salud</h1>
+        <span>Estado Plurinacional de Bolivia</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#tramites">Trámites</a></li>
+        <li><a href="#noticias">Noticias</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-contenedor">
+    <div>
+      <span class="eyebrow">Seguridad social a corto plazo</span>
+      <h2>Salud y protección para los trabajadores bolivianos y sus familias "SUCRE"</h2>
+      <p>Brindamos atención médica, prestaciones económicas y servicios de seguridad social a corto plazo a la población asegurada en todo el territorio nacional.</p>
+      <div class="acciones">
+        <a href="#" class="btn btn-primario">Verificar afiliación</a>
+        <a href="#" class="btn btn-secundario">Encontrar un centro de salud</a>
+      </div>
+    </div>
+
+    <div class="panel-tramites" id="tramites">
+      <h3>Trámites más solicitados</h3>
+      <ul>
+        <li><a href="#">Certificado de afiliación <span class="flecha">→</span></a></li>
+        <li><a href="#">Solicitud de baja médica <span class="flecha">→</span></a></li>
+        <li><a href="#">Historial de aportes <span class="flecha">→</span></a></li>
+        <li><a href="#">Asignación familiar <span class="flecha">→</span></a></li>
+        <li><a href="#">Referencia a especialidad <span class="flecha">→</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <div class="titulo-seccion">
+    <span>Nuestros servicios</span>
+    <h2>Atención integral para cada etapa de la vida </h2>
+  </div>
+  <div class="grid-servicios">
+    <div class="tarjeta-servicio">
+   <img src=" imagen1.jpg ">
+      <h3>Consulta externa</h3>
+      <p>Atención médica general y especializada en policlínicos y hospitales de la red nacional.</p>
+    </div>
+    <div class="tarjeta-servicio">
+      <img src=" imagen2.jpg ">
+      <h3>Hospitalización</h3>
+      <p>Internación y cirugía con cobertura para asegurados titulares y beneficiarios.</p>
+    </div>
+    <div class="tarjeta-servicio">
+      <img src=" imagen3.jpg ">
+      <h3>Maternidad y pediatría</h3>
+      <p>Control prenatal, parto y atención pediátrica desde el nacimiento.</p>
+    </div>
+    <div class="tarjeta-servicio">
+      <div class="icono-servicio">💊</div>
+      <h3>Farmacia institucional</h3>
+      <p>Entrega de medicamentos recetados dentro de la red de farmacias de la CNS.</p>
+    </div>
+    <div class="tarjeta-servicio">
+      <div class="icono-servicio">📋</div>
+      <h3>Prestaciones económicas</h3>
+      <p>Subsidios por incapacidad temporal, natalidad y sepelio para asegurados.</p>
+    </div>
+    <div class="tarjeta-servicio">
+      <div class="icono-servicio">💻</div>
+      <h3>Trámites en línea</h3>
+      <p>Gestiona certificados, citas y consultas de aportes desde cualquier dispositivo.</p>
+    </div>
+  </div>
+</section>
+
+<div class="aviso">
+  <div class="marca-aviso">!</div>
+  <p><strong>Aviso institucional:</strong> esta página es una plantilla de diseño con fines demostrativos y no corresponde al sitio oficial de la Caja Nacional de Salud. Para trámites reales, consulta siempre los canales oficiales de la institución.</p>
+</div>
+
+<section class="noticias" id="noticias">
+  <div class="titulo-seccion">
+    <span>Comunicados</span>
+    <h2>Últimas noticias</h2>
+  </div>
+  <div class="grid-noticias">
+    <article class="noticia">
+      <div class="imagen"></div>
+      <div class="cuerpo">
+        <span class="fecha">12 jun 2026</span>
+        <h3>Ampliación de horarios en policlínicos urbanos</h3>
+        <p>Los centros de atención primaria extienden su horario de atención para reducir tiempos de espera.</p>
+      </div>
+    </article>
+    <article class="noticia">
+      <div class="imagen"></div>
+      <div class="cuerpo">
+        <span class="fecha">3 jun 2026</span>
+        <h3>Nueva plataforma de citas médicas en línea</h3>
+        <p>Los asegurados ya pueden agendar consultas desde el portal de trámites digitales.</p>
+      </div>
+    </article>
+    <article class="noticia">
+      <div class="imagen"></div>
+      <div class="cuerpo">
+        <span class="fecha">28 may 2026</span>
+        <h3>Campaña nacional de vacunación</h3>
+        <p>Jornadas de inmunización gratuitas en hospitales y policlínicos de todo el país.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="footer-grid">
+    <div>
+      <h4>Caja Nacional de Salud</h4>
+      <p>Institución pública de seguridad social a corto plazo del Estado Plurinacional de Bolivia.</p>
+    </div>
+    <div>
+      <h4>Enlaces</h4>
+      <a href="#servicios">Servicios</a><br>
+      <a href="#tramites">Trámites</a><br>
+      <a href="#noticias">Noticias</a>
+    </div>
+    <div>
+      <h4>Asegurados</h4>
+      <a href="#">Verificar afiliación</a><br>
+      <a href="#">Centros de salud</a><br>
+      <a href="#">Preguntas frecuentes</a>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p>Línea gratuita: 800-10-0000</p>
+      <p>info@ejemplo-cns.gob.bo</p>
+      <p>La Paz, Bolivia</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Caja Nacional de Salud · Plantilla de diseño demostrativa</span>
+    <span>Estado Plurinacional de Bolivia</span>
+  </div>
+</footer>
+
+</body>
+</html>
